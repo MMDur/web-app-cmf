@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Editor · Apps Max</title>
+<meta name="theme-color" content="#7a1e2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Editor Apps">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAA/ElEQVR42u2Yyw3CMAxAG4sxECOwCvsgjizETgzCAalCoUV2HOpYfT5WTuvnX+2U6+k8ZRaZkgsAAAAAAAAAAACAQw4m7cv9qNR83J7dj3sjoP/8orLz+JoU5Tj9fuOnY6pvVD6r9E3Wm+Kwsxr44cv5uT596UIApKyBtcayceqTQgAAsNsuFN52tohA2+jWJkV/uWs1a3E+7R5h+VPOfCs7j3eIAF0IAJb6/Eu9c/bW+1WvTxFH/7xlHOvbGGQc37dNh5La+mCALndhktr6AICqXv1bkeT1fXAK9dpI42sgbKkf5DZABrTeFByWepZ6lnoAAAAAAAAAACBOXrOOdL0zrLnfAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACw0lEQVR42u3d0VEqMRiG4eBQBmMJtkI/jpc0ZE8W4i2jzgq7kPxf9nnvz2wMD9msR8jh/fWtSX/1YgoEh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE4BIfgEByCQ4JDcAgOwaEeHcde/nw59bzc58fX3ga8pcOoL4zrPMvbJz1uwKm3lbETvWIAcQNOxTF8ou8dRtyAU28rv3/CngvmiqsXkTFkuo47+Tmvr1jt9fYo22q+KstDihvwDBvSsQ9pY58PgzrWH+It7xWv91Qrh+AQHLLnKLsJX/jntiNWDsEhOASH4BAcgkNwCA5TIDh0d1V+fb7wS27/ZW/lEByCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOKTWIr6fwx/yWDkEh+D49wYx8LvYri+9fM8qeEfrOaTdrRy+ZzIDx/ly6vxS/bhc3Fa384AHfDF+nffujXMdN+DglaPI+/X2YcQNOHjlGP52XDfLcQMOxjFkxh3Gk4RDnlYEh+AQHIJDgkNwCA49P8eVTz7gLTmufNoBp95WHFceMWOOK59wwKm3lbjTv+POV59nQ5rV3s5Xd1y548qLbUgtGxGXhkNwCI7Eyn7OCo4SMmr6gKPKmlHQBxyF7ibVfMBRa59RygcctXagpT7bDQcZcJABBxlwkAEHGXCQAQcZSTLgIAMOMuAgAw4y4CADDjLgIKPBQcYkMuB4DIgpZTQfh3zegtHyDyCzcjyrCY6mg4MMOMiAY/huY6aDTuGwZsBR4OEFDj7m8eH3HG4iVg4y4FAqjrjTv+POV7dy2OHCUW8l29v56o4rn3DAwSuH48pT5s1x5dMOOBjHkBl3GE8SDlXOo6zgEByCQ3AIDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcgkNwSHAIDsGhR/YNH3gVjhARkRkAAAAASUVORK5CYII=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --granat:#7a1e2e; --or:#b8902f; --or-clar:#d9bd73;
+  --fons:#faf6ee; --paper:#fffdf8; --text:#2b1d1a; --suau:#6f5d55; --linia:#e6dccb; --perill:#a3261b;
+  --font-t:"Cormorant Garamond",Georgia,serif; --font-c:"Literata",Georgia,serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--granat:#d07583;--or:#d4b05a;--or-clar:#6e5724;--fons:#1c1517;--paper:#261d1f;--text:#efe6dc;--suau:#b3a49a;--linia:#3d3033;--perill:#e0796d;color-scheme:dark}}
+:root[data-theme="dark"]{--granat:#d07583;--or:#d4b05a;--or-clar:#6e5724;--fons:#1c1517;--paper:#261d1f;--text:#efe6dc;--suau:#b3a49a;--linia:#3d3033;--perill:#e0796d;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{margin:0;background:var(--fons);color:var(--text);font-family:var(--font-c);font-size:16px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:3px double var(--or)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
+header h1{font-family:var(--font-t);font-size:1.6rem;color:var(--granat);margin:0 auto 0 0;line-height:1.1}
+.estat{width:100%;font-size:13px;color:var(--suau);margin:0}
+button,.boto{font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;border:1px solid var(--linia);background:var(--paper);color:var(--text);cursor:pointer}
+button:hover,.boto:hover{border-color:var(--or)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+.principal{background:var(--granat);border-color:var(--granat);color:#fff}
+.principal:hover{filter:brightness(1.1)}
+.perill{color:var(--perill)}
+.petit{padding:4px 9px;font-size:13px}
+label{display:block;font-size:13px;color:var(--suau);margin:8px 0 3px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--linia);border-radius:6px;background:var(--fons);color:var(--text)}
+textarea{min-height:60px;resize:vertical}
+.ajuda{font-size:12px;color:var(--suau);margin:3px 0 0}
+.bloc{background:var(--paper);border:1px solid var(--linia);border-radius:10px;padding:14px 16px;margin:18px 0}
+.bloc h2{font-family:var(--font-t);font-size:1.4rem;color:var(--granat);margin:0}
+.seccio{border-left:4px solid var(--or)}
+.seccio>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}
+.seccio>summary::-webkit-details-marker{display:none}
+.seccio>summary h2{flex:1}
+.seccio>summary .compte{font-size:13px;color:var(--suau)}
+.seccio>summary::before{content:"▸";color:var(--or)}
+.seccio[open]>summary::before{content:"▾"}
+.graella{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.graella>div{min-width:0}
+input[type=text],textarea,select{box-sizing:border-box;display:block;max-width:100%}
+select.petit{display:inline-block}
+.accions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.app{border-top:1px dotted var(--linia);padding:12px 0}
+.app>summary{cursor:pointer;display:flex;align-items:baseline;gap:8px;list-style:none}
+.app>summary::-webkit-details-marker{display:none}
+.app>summary .nom{font-family:var(--font-t);font-weight:700;font-size:1.2rem;flex:1}
+.app>summary .fitxer{font-size:12px;color:var(--suau);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
+.app .cos{padding:4px 0 0 0}
+.avis{color:var(--perill);font-size:13px}
+.nou{display:flex;justify-content:center;margin:20px 0 40px}
+dialog{border:1px solid var(--linia);border-radius:12px;background:var(--paper);color:var(--text);max-width:520px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+@media (max-width:560px){.graella{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Editor · Apps Max</h1>
+    <label class="boto" style="margin:0;color:var(--text);font-size:14px">Obre fitxer<input type="file" id="obre" accept=".html,text/html" hidden></label>
+    <button id="veure" type="button">Previsualitza</button>
+    <button id="desa" class="principal" type="button">Desa Apps_Max.html</button>
+    <button id="tema" type="button" aria-label="Canvia entre mode clar i fosc">◐</button>
+    <p class="estat" id="estat"></p>
+  </div>
+</header>
+
+<main class="wrap" id="editor"></main>
+
+<dialog id="dlg">
+  <p id="dlg-text"></p>
+  <textarea id="dlg-codi" readonly style="min-height:160px;display:none"></textarea>
+  <div class="accions"><button id="dlg-ok" class="principal" type="button">D’acord</button></div>
+</dialog>
+
+<script>
+/* Plantilla: el disseny més recent d’Apps_Max.html. De qualsevol fitxer que obriu se’n prenen només les dades. */
+const PLANTILLA_INICIAL = "<!doctype html>\n<html lang=\"ca\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>Aplicacions CMF · Índex<\/title>\n<meta name=\"description\" content=\"Índex de les aplicacions web dels Missioners Claretians, Província de Sant Pau.\">\n<meta name=\"theme-color\" content=\"#7a1e2e\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-title\" content=\"Apps Max\">\n<link rel=\"icon\" type=\"image/png\" href=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAA1UlEQVR42u2YyQ2AIBBFhViGsQRbsR/j0YbsyUI8mBiDSwYGF+TN0cwX3mwBTFc3Rcpmi8QNAAAAAAAAAAAAQGGll3c7VELPsZ+iy7UZkC9/6KyUn5kRHqeXP24D46zhxMzx99q9Vx4y64GLWK7f5eXLFAIgyR44GywPlz4lBAAA2U6h18fOExkIO7qFmZE/7vpu6/B8Gj3D9qaa2Tsr5REywBQCgEv9Fy/19o7d7yVKOU0MAAAAAAAAAAAAkDdAwCPKVqKUc6mnBwAAAAAAAAAAgH8CzIG/UmT1H4KvAAAAAElFTkSuQmCC\">\n<link rel=\"apple-touch-icon\" href=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACXUlEQVR42u3dwU3rQBSGUSdyGREl0Er6QVmmIXqiELYRIMexxdz5x+fsn3yZfBk7PJQ5fby9T/CXsyVAHIgDcSAOxIE4EAfiQByIA8SBOBAH4kAciANxIA7EgThAHIgDcSAOxIE4EAfiQByIA8SBOBAH4qCFufby1/ul5eU+b19HG3iPU9UXxjVe5f2LHjdw6m2ldqE3DBA3cGoc5Qv96hhxA6feVn7/hC03zA1X76SMkuWaD/JzPl6xt9fbR9mpz1dleaS4gUd4IK39kFb7+TDI3P+Ia94rXu+hdg7EgTjwzNHtQ/jCP/c4YudAHIgDcSAOxIE4EAfisASIg5f18uvzhV9y+y97OwfiQByIA3EgDhAH4kAciANxIA7EgTgQB+KAaYr4fg5/yGPnQByI4+kNovC72B4vvXzP6vCO1nKkw+0cvmcyI47r/dL4pfpxubhH3cYDF3wxfj/v3ZVrHTdw8M7Ryft1/RhxAwfvHOVvx22rHDdwcBwlK+4wnqQ48GkFcSAOxIE4QByIA3Hw/xxXPvjAeziufNiBU28rjiuPWDHHlQ84cGocXf2V3pph4gb2aYXh4nBcedYa2jkQB+JAHIgDcSAOxIE4EAfiAHEgDsSBOBAH4kAciANxIA4QB+JAHIgDcSAOxIE4EAfiAHEgDsSBOBAHB4oj7vRvx5WDOBI2hq4GPns9Bhs4e+dwXHnKujmufNiBg+MoWXGH8STFgWcOxIE4EAfiAHEgDsSBOBAH4kAciANxIA4QB+JAHIgDcSAOxIE4EAfiAHEgDsSBOBAH4kAciANxcBTfviutZtIHqQkAAAAASUVORK5CYII=\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap\" rel=\"stylesheet\">\n<style>\n:root{\n  --granat:#7a1e2e; --granat-fosc:#5a1421; --or:#b8902f; --or-clar:#d9bd73;\n  --fons:#faf6ee; --paper:#fffdf8; --text:#2b1d1a; --suau:#6f5d55; --linia:#e6dccb;\n  --font-t:\"Cormorant Garamond\",Georgia,\"Times New Roman\",serif;\n  --font-c:\"Literata\",Georgia,\"Times New Roman\",serif;\n  color-scheme:light;\n  box-sizing:border-box;\n  padding-top:env(safe-area-inset-top,0px);\n  padding-bottom:env(safe-area-inset-bottom,0px);\n}\n@media (prefers-color-scheme:dark){\n  :root:not([data-theme=\"light\"]){\n    --granat:#c9606f; --granat-fosc:#e08a97; --or:#d4b05a; --or-clar:#8a6d2a;\n    --fons:#1c1517; --paper:#261d1f; --text:#efe6dc; --suau:#b3a49a; --linia:#3d3033;\n    color-scheme:dark;\n  }\n}\n:root[data-theme=\"dark\"]{\n  --granat:#c9606f; --granat-fosc:#e08a97; --or:#d4b05a; --or-clar:#8a6d2a;\n  --fons:#1c1517; --paper:#261d1f; --text:#efe6dc; --suau:#b3a49a; --linia:#3d3033;\n  color-scheme:dark;\n}\n*,*::before,*::after{box-sizing:inherit}\nhtml{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--fons);color:var(--text);font-family:var(--font-c);font-size:17px;line-height:1.6}\na{color:inherit}\n.contenidor{max-width:760px;margin:0 auto;padding:0 20px}\n\n/* Capçalera com a portada de llibre */\nheader.portada{text-align:center;padding:48px 20px 28px;border-bottom:3px double var(--or)}\n.portada .creu{font-size:28px;color:var(--or);line-height:1}\n.portada h1{font-family:var(--font-t);font-weight:600;font-size:clamp(2.4rem,8vw,3.6rem);line-height:1.05;margin:10px 0 6px;color:var(--granat)}\n.portada p{margin:0;color:var(--suau);font-style:italic}\n\n/* Barra fixa: cerca i seccions */\n.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--fons);border-bottom:1px solid var(--linia)}\nbody::before{content:\"\";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--fons)}\n.barra .contenidor{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}\n.cerca{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 14px;border:1px solid var(--linia);border-radius:22px;background:var(--paper);color:var(--text)}\n.cerca:focus{outline:2px solid var(--or);outline-offset:1px}\n.boto-tema{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--linia);background:var(--paper);color:var(--text);font-size:18px;cursor:pointer}\n.seccions{display:flex;gap:6px;overflow-x:auto;padding:0 20px 10px;max-width:760px;margin:0 auto;scrollbar-width:none}\n.seccions::-webkit-scrollbar{display:none}\n.seccions a{flex:none;text-decoration:none;font-size:14px;padding:4px 12px;border-radius:14px;border:1px solid var(--linia);color:var(--suau);white-space:nowrap}\n.seccions a:hover,.seccions a:focus-visible{border-color:var(--or);color:var(--granat)}\n\n/* Seccions com a capítols d'un índex */\nsection{padding:30px 0 8px}\nsection h2{font-family:var(--font-t);font-weight:600;font-size:1.9rem;line-height:1.15;color:var(--granat);margin:0 0 2px;display:flex;align-items:baseline;gap:12px}\nsection h2::after{content:\"\";flex:1;border-bottom:1px solid var(--or-clar);transform:translateY(-6px)}\n.intro{margin:0 0 12px;color:var(--suau);font-size:15px;font-style:italic}\nul.apps{list-style:none;margin:0;padding:0}\nul.apps li{border-bottom:1px dotted var(--linia)}\n.app{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 4px;text-decoration:none;border-radius:6px}\na.app:hover,a.app:focus-visible{background:var(--paper);outline:none}\na.app:focus-visible{box-shadow:0 0 0 2px var(--or)}\n.app .nom{font-family:var(--font-t);font-weight:600;font-size:1.3rem;line-height:1.25;color:var(--text)}\na.app:hover .nom{color:var(--granat)}\n.app .desc{grid-column:1;font-size:15px;color:var(--suau);line-height:1.45}\n.app .llengues{grid-column:2;grid-row:1/span 2;align-self:center;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:110px}\n.llengues span{font-size:11px;letter-spacing:.04em;padding:1px 5px;border:1px solid var(--or-clar);border-radius:4px;color:var(--suau)}\n.app.pendent .nom{color:var(--suau)}\n.app.pendent .desc::after{content:\" · Enllaç pendent\";color:var(--granat);font-style:italic}\n.app.multi{display:block}\n.app.multi .desc{display:block}\n.botons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}\n.botons a{text-decoration:none;font-size:14px;padding:3px 12px;border-radius:14px;border:1px solid var(--or);color:var(--granat);background:var(--paper)}\n.botons a:hover,.botons a:focus-visible{background:var(--granat);color:var(--paper);outline:none}\n.app.multi .nom{display:block}\nsection.plegada summary{cursor:pointer;list-style:none}\nsection.plegada summary::-webkit-details-marker{display:none}\nsection.plegada h2{font-size:1.5rem;color:var(--suau)}\nsection.plegada h2::before{content:\"▸\";font-size:1rem;color:var(--or)}\nsection.plegada details[open] h2::before{content:\"▾\"}\nul.apps li{display:flex;align-items:flex-start;gap:4px}\nul.apps li>.app{flex:1;min-width:0}\n.fav{flex:none;width:40px;height:40px;margin-top:8px;border:0;background:none;color:var(--or);font-size:22px;line-height:1;cursor:pointer;border-radius:50%}\n.fav:hover{background:var(--paper)}\n.fav:focus-visible{outline:2px solid var(--or)}\n.fav[aria-pressed=\"false\"]{color:var(--linia)}\n.fav[aria-pressed=\"false\"]:hover{color:var(--or-clar)}\nsection.favorits h2{color:var(--or)}\n.buit{padding:40px 0;text-align:center;color:var(--suau);font-style:italic}\nfooter{text-align:center;color:var(--suau);font-size:13px;padding:36px 20px 48px;border-top:3px double var(--or);margin-top:30px}\n@media (max-width:520px){\n  .app{grid-template-columns:1fr}\n  .app .llengues{grid-column:1;grid-row:auto;justify-content:flex-start;max-width:none;margin-top:4px}\n}\n@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}\n<\/style>\n<\/head>\n<body>\n\n<header class=\"portada\">\n  <div class=\"creu\" aria-hidden=\"true\">✠<\/div>\n  <h1 id=\"titol\">Aplicacions CMF<\/h1>\n  <p id=\"subtitol\">Missioners Claretians · Província de Sant Pau<\/p>\n<\/header>\n\n<div class=\"barra\">\n  <div class=\"contenidor\">\n    <input class=\"cerca\" id=\"cerca\" type=\"search\" placeholder=\"Cerca una aplicació…\" aria-label=\"Cerca una aplicació\">\n    <button class=\"boto-tema\" id=\"tema\" type=\"button\" aria-label=\"Canvia entre mode clar i fosc\">◐<\/button>\n  <\/div>\n  <nav class=\"seccions\" id=\"seccions\" aria-label=\"Seccions\"><\/nav>\n<\/div>\n\n<main class=\"contenidor\" id=\"index\"><\/main>\n\n<footer>\n  Toqueu ☆ per afegir una app a Favorits (es guarden en aquest dispositiu).<br>Totes les aplicacions funcionen al mòbil i a l’ordinador.<br>\n  A l’iPhone o l’iPad: botó Compartir › «Afegeix a la pantalla d’inici».\n<\/footer>\n\n<script>\n/* ============================================================\n   CONFIGURACIÓ — editeu només aquesta part\n   ------------------------------------------------------------\n   BASE: carpeta de GitHub Pages on hi ha les apps.\n   Per a cada aplicació:\n     nom, desc: títol i frase curta\n     url:       nom del fitxer dins de BASE (o una adreça completa)\n     llengues:  etiquetes de llengua (opcional)\n     enllacos:  en lloc d'url, quan hi ha una versió per llengua:\n                [[\"ES\",\"fitxer_es.html\"], [\"CA\",\"fitxer_ca.html\"]]\n   Una secció amb plegada:true surt tancada al final.\n   ============================================================ */\n// <<CONFIG-INICI>>\nconst CAPCALERA = { titol: \"Aplicacions CMF\", subtitol: \"Missioners Claretians · Província de Sant Pau\" };\nconst BASE = \"https://mmdur.github.io/web-app-cmf/\";\n\nconst SECCIONS = [\n  {\n    id: \"liturgia\", titol: \"Litúrgia\",\n    intro: \"Per a la celebració de l’Eucaristia i la Litúrgia de les Hores.\",\n    apps: [\n      { nom: \"Missa\", desc: \"Ordinari de la Missa en cinc llengües, en una o en dues alhora. Funciona sense internet.\", url: \"missa5.html\", llengues: [\"ES\",\"CA\",\"EU\",\"FR\",\"IT\"] },\n      { nom: \"Eucaristía\", desc: \"Ordinari de la Missa per moments de la celebració, amb comparació entre llengües.\", url: \"Eucaristia_5_idiomas.html\", llengues: [\"ES\",\"CA\",\"EU\",\"FR\",\"IT\"] },\n      { nom: \"Litúrgia pròpia CMF\", desc: \"Missal propi i Litúrgia de les Hores CMF en una sola aplicació.\", url: \"Liturgia_CMF_CAT.html\", llengues: [\"CA\"] },\n      { nom: \"Missal CMF\", desc: \"Misses pròpies de la Congregació.\", enllacos: [[\"ES\",\"misal_cmf.html\"],[\"CA\",\"missal_cmf_cat.html\"]] },\n      { nom: \"Liturgia de las Horas CMF\", desc: \"Oficis propis de la Congregació.\", url: \"Liturgia-Horas-CMF_ES.html\", llengues: [\"ES\"] },\n      { nom: \"Pregàries eucològiques de l’Església del Japó\", desc: \"Oracions per a l’Eucaristia, per cicles i festes.\", url: \"Pregaries_Japo_CAT.html\", llengues: [\"CA\"] },\n      { nom: \"Calendari claretià\", desc: \"Les celebracions pròpies de la Congregació al llarg de l’any.\", url: \"Calendari_Claretia.html\" },\n      { nom: \"Cantoral CMF\", desc: \"318 cants amb cerca i salt directe pel número.\", url: \"cantoral.html\", llengues: [\"CA\"] }\n    ]\n  },\n  {\n    id: \"pregaria\", titol: \"Pregària\",\n    intro: \"Oracions per a la pregària personal i comunitària.\",\n    apps: [\n      { nom: \"Oracional CMF\", desc: \"Oracions claretianes en sis llengües, en una sola aplicació.\", url: \"CMF_oracional_6idiomes.html\", llengues: [\"ES\",\"CA\",\"EU\",\"FR\",\"IT\",\"EN\"] },\n      { nom: \"Oracional CMF per llengües\", desc: \"Una edició independent per a cada llengua.\", enllacos: [[\"ES\",\"ES_oracional_cmf.html\"],[\"CA\",\"CAT_Pregaries_CMF.html\"],[\"EU\",\"EU_otoitzak_cmf.html\"],[\"FR\",\"FR_prieres_cmf.html\"],[\"IT\",\"IT_preghiere_cmf.html\"]] },\n      { nom: \"Pregàries del Capítol\", desc: \"Oracions del I Capítol Provincial, en un cicle de quatre setmanes.\", url: \"pregaries-capitol.html\", llengues: [\"CA\"] },\n      { nom: \"Orar hoy con los salmos de siempre\", desc: \"Miguel Romero, cmf. Temps ordinari.\", url: \"orar_salmos.html\", llengues: [\"ES\"] }\n    ]\n  },\n  {\n    id: \"paraula\", titol: \"Paraula de Déu\",\n    intro: \"Comentaris, lectures i meditacions per a cada dia.\",\n    apps: [\n      { nom: \"Comentaris a l’Evangeli\", desc: \"Un comentari per a l’Evangeli de cada dia.\", url: \"comentaris-evangeli.html\", llengues: [\"CA\"] },\n      { nom: \"Meditación del Evangelio\", desc: \"Pautes per pregar amb l’Evangeli.\", url: \"meditacion-evangelio.html\", llengues: [\"ES\"] },\n      { nom: \"Palabra de Dios para cada día · Tomo II\", desc: \"N. Quesson. Evangelis de Pentecosta a Advent.\", url: \"Ev_tiempo_ordinario.html\", llengues: [\"ES\"] },\n      { nom: \"Palabra de Dios para cada día · Tomo III\", desc: \"N. Quesson. Primeres lectures d’Advent, Nadal, Quaresma i Pasqua.\", url: \"1ras_lecturas_Tiempos_Fuertes.html\", llengues: [\"ES\"] },\n      { nom: \"Lecturas de Adviento y Navidad\", desc: \"Primeres lectures del temps d’Advent i Nadal, dia a dia.\", url: \"1ras_lecturas_Adv-Nav.html\", llengues: [\"ES\"] },\n      { nom: \"Lectio Divina · Adviento\", desc: \"Verbo Divino, vol. 1.\", url: \"Lectio_Divina_Advent.html\", llengues: [\"ES\"] },\n      { nom: \"Parole de Dieu pour chaque dimanche\", desc: \"N. Quesson. Diumenges del cicle B.\", url: \"Parole_DimanchesB.html\", llengues: [\"FR\"] }\n    ]\n  },\n  {\n    id: \"congregacio\", titol: \"Congregació i Província\",\n    intro: \"Documents fonamentals i dades de la Congregació i de la Província.\",\n    apps: [\n      { nom: \"Constitucions CMF\", desc: \"Text complet amb notes i índex analític.\", url: \"Constitucions_CMF.html\", llengues: [\"CA\"] },\n      { nom: \"Directorio CMF\", desc: \"El Directori de la Congregació.\", url: \"directorio_cmf.html\", llengues: [\"ES\"] },\n      { nom: \"Plan General de Formación 2020\", desc: \"Cerca general i per paràgrafs, amb índexs.\", url: \"PGF_2020_CMF.html\", llengues: [\"ES\"] },\n      { nom: \"Año Claretiano\", desc: \"Textos per a cada dia de l’any.\", url: \"Año_Claretiano_App.html\", llengues: [\"ES\"] },\n      { nom: \"Necrologium CMF\", desc: \"Cerca entre els claretians difunts.\", url: \"Necrologium_CMF.html\" },\n      { nom: \"Directorio SP\", desc: \"Aniversaris, onomàstiques i celebracions dels membres de la Província.\", url: \"Directorio_SP.html\" },\n      { nom: \"Catálogo SP\", desc: \"Catàleg de la Província de Sant Pau.\", url: \"Catalogo_SP.html\" }\n    ]\n  },\n  {\n    id: \"guies\", titol: \"Guies de visita\",\n    intro: \"Per descobrir llocs claretians i altres espais.\",\n    apps: [\n      { nom: \"Museu Claretià de Vic\", desc: \"Recorregut per la Casa Mare i les sales del museu.\", url: \"Guia_Museo_Claretiano_Vic.html\", llengues: [\"CA\",\"ES\"] },\n      { nom: \"Barcelona claretiana\", desc: \"Guia dels llocs claretians de Barcelona.\", url: \"Guia_Claretiana_Barcelona.html\" },\n      { nom: \"Sallent claretià\", desc: \"Guia dels llocs claretians de Sallent.\", url: \"Guia_Claretiana_Sallent.html\" },\n      { nom: \"Sagrada Família\", desc: \"Guia per a una primera visita.\", enllacos: [[\"ES\",\"guia-sagrada-familia.html\"],[\"FR\",\"guia-sagrada-familia-fr.html\"],[\"IT\",\"guida-sagrada-familia-it.html\"]] },\n      { nom: \"Tibidabo\", desc: \"Guia de visita.\", enllacos: [[\"Guia\",\"Tibidabo_Guia.html\"],[\"IT\",\"Tibidabo_Guida.html\"]] }\n    ]\n  },\n  {\n    id: \"eines\", titol: \"Eines de treball\",\n    intro: \"Traducció, notes, fitxes i organització.\",\n    apps: [\n      { nom: \"Traductor CMF\", desc: \"Del castellà al català, francès, italià i euskera alhora.\", url: \"traductor_cmf.html\" },\n      { nom: \"Lengo\", desc: \"Traductor senzill del castellà a quatre llengües.\", url: \"lengo-traductor.html\" },\n      { nom: \"Traductor 750\", desc: \"Versió senzilla del traductor, fins a 750 caràcters.\", url: \"Traductor750.html\" },\n      { nom: \"Llibre → Audiollibre\", desc: \"Escolta en veu alta un PDF, EPUB o TXT, per capítols.\", url: \"Audio-Llibre.html\" },\n      { nom: \"Cardex\", desc: \"Fitxes de recerca i d’idees, amb cerca per filtres.\", url: \"cardex.html\" },\n      { nom: \"Fitxer\", desc: \"Catàleg de fitxes en arbre.\", url: \"treepad3.html\" },\n      { nom: \"TreeNotes\", desc: \"Notes en arbre, amb subnotes i format.\", url: \"treenotes.html\" },\n      { nom: \"Rama\", desc: \"Notes amb format i subnotes.\", url: \"rama.html\" },\n      { nom: \"Organitzador de tasques\", desc: \"Projectes i tasques sobre un calendari.\", url: \"Tasques.html\" },\n      { nom: \"NotesMax\", desc: \"Notes personals.\", enllacos: [[\"Ordinador\",\"NotesMax.html\"],[\"iPad\",\"NotesMax-Ip.html\"]] },\n      { nom: \"Guía de Claude\", desc: \"Guia d’ús de Claude.\", url: \"guia-claude.html\" },\n      { nom: \"Manual de Claude\", desc: \"Manual d’ús de Claude.\", url: \"manual-claude.html\" }\n    ]\n  },\n  {\n    id: \"versions\", titol: \"Versions anteriors\", plegada: true,\n    intro: \"Edicions substituïdes per les de dalt. Es conserven per si algú encara en té l’enllaç.\",\n    apps: [\n      { nom: \"Ordinario de la Misa\", desc: \"Primera versió (missa_5_lenguas).\", url: \"missa_5_lenguas.html\", llengues: [\"ES\",\"CA\",\"EU\",\"FR\",\"IT\"] },\n      { nom: \"Ordinario de la Misa\", desc: \"Primera versió (Misa_5_lenguas).\", url: \"Misa_5_lenguas.html\", llengues: [\"ES\",\"CA\",\"EU\",\"FR\",\"IT\"] },\n      { nom: \"Oracional CMF en cinc llengües\", desc: \"Edició anterior a l’anglès.\", url: \"CMF_oracional_5idiomes.html\", llengues: [\"ES\",\"CA\",\"EU\",\"FR\",\"IT\"] }\n    ]\n  }\n];\n// <<CONFIG-FI>>\n/* ================= FI DE LA CONFIGURACIÓ ================= */\n\nconst $ = s => document.querySelector(s);\nconst esc = t => String(t).replace(/[&<>\"]/g, c => ({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\"}[c]));\nconst norm = t => String(t).normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g,\"\").toLowerCase();\nconst adreca = u => esc(/^https?:/.test(u) ? u : encodeURI(BASE + u));\n\n/* ---------- Favorits (es guarden al navegador) ---------- */\nconst CLAU_FAV = \"apps-max-favorits\";\nconst clau = a => a.url || (a.enllacos && a.enllacos[0] && a.enllacos[0][1]) || a.nom;\n// El primer cop (sense favorits guardats) es mostren els marcats per defecte a l’editor\nconst perDefecte = () => SECCIONS.flatMap(s => s.apps).filter(a => a.defecte).map(clau);\nlet favorits;\ntry {\n  const g = localStorage.getItem(CLAU_FAV);\n  favorits = g === null ? perDefecte() : JSON.parse(g);\n} catch(e){ favorits = perDefecte(); }\nconst esFav = a => favorits.includes(clau(a));\nfunction canviaFav(k){\n  favorits = favorits.includes(k) ? favorits.filter(x => x !== k) : [...favorits, k];\n  try { localStorage.setItem(CLAU_FAV, JSON.stringify(favorits)); } catch(e){}\n  pinta($(\"#cerca\").value);\n}\n\nfunction fitxa(a){\n  const fav = esFav(a);\n  const estrella = `<button class=\"fav\" type=\"button\" data-fav=\"${esc(clau(a))}\" aria-pressed=\"${fav}\" aria-label=\"${fav ? \"Treu de Favorits\" : \"Afegeix a Favorits\"}: ${esc(a.nom)}\">${fav ? \"★\" : \"☆\"}<\/button>`;\n  const ll = (a.llengues||[]).map(l => `<span>${esc(l)}<\/span>`).join(\"\");\n  if (a.enllacos){\n    const bt = a.enllacos.map(([e,u]) => `<a href=\"${adreca(u)}\">${esc(e)}<\/a>`).join(\"\");\n    return `<li><div class=\"app multi\"><span class=\"nom\">${esc(a.nom)}<\/span><span class=\"desc\">${esc(a.desc)}<\/span><span class=\"botons\">${bt}<\/span><\/div>${estrella}<\/li>`;\n  }\n  const cos = `<span class=\"nom\">${esc(a.nom)}<\/span><span class=\"desc\">${esc(a.desc)}<\/span>${ll ? `<span class=\"llengues\">${ll}<\/span>` : \"\"}`;\n  return (a.url ? `<li><a class=\"app\" href=\"${adreca(a.url)}\">${cos}<\/a>` : `<li><div class=\"app pendent\">${cos}<\/div>`) + estrella + `<\/li>`;\n}\n\nfunction pinta(filtre){\n  const q = norm(filtre || \"\");\n  let html = \"\", total = 0;\n  // Favorits, en l’ordre en què es van marcar\n  const totes = SECCIONS.flatMap(s => s.apps);\n  const favs = favorits.map(k => totes.find(a => clau(a) === k)).filter(Boolean);\n  if (favs.length && !q){\n    html += `<section id=\"favorits\" class=\"favorits\"><h2>★ Favorits<\/h2><ul class=\"apps\">${favs.map(fitxa).join(\"\")}<\/ul><\/section>`;\n  }\n  for (const s of SECCIONS){\n    const apps = s.apps.filter(a => !q || norm([a.nom,a.desc,s.titol,(a.llengues||[]).join(\" \"),(a.enllacos||[]).map(x=>x[0]).join(\" \")].join(\" \")).includes(q));\n    if (!apps.length) continue;\n    total += apps.length;\n    const llista = `${s.intro && !q ? `<p class=\"intro\">${esc(s.intro)}<\/p>` : \"\"}<ul class=\"apps\">${apps.map(fitxa).join(\"\")}<\/ul>`;\n    html += (s.plegada && !q)\n      ? `<section id=\"${s.id}\" class=\"plegada\"><details><summary><h2>${esc(s.titol)}<\/h2><\/summary>${llista}<\/details><\/section>`\n      : `<section id=\"${s.id}\"><h2>${esc(s.titol)}<\/h2>${llista}<\/section>`;\n  }\n  $(\"#index\").innerHTML = total ? html : `<p class=\"buit\">Cap aplicació coincideix amb «${esc(filtre)}». Proveu una altra paraula.<\/p>`;\n  const nav = (favs.length ? `<a href=\"#favorits\">★ Favorits<\/a>` : \"\") + SECCIONS.filter(s => !s.plegada).map(s => `<a href=\"#${s.id}\">${esc(s.titol)}<\/a>`).join(\"\");\n  $(\"#seccions\").innerHTML = nav;\n}\n$(\"#index\").addEventListener(\"click\", e => {\n  const b = e.target.closest(\"button.fav\"); if (!b) return;\n  canviaFav(b.dataset.fav);\n});\ndocument.title = CAPCALERA.titol + \" · Índex\";\n$(\"#titol\").textContent = CAPCALERA.titol;\n$(\"#subtitol\").textContent = CAPCALERA.subtitol;\n$(\"#cerca\").addEventListener(\"input\", e => pinta(e.target.value));\n\nconst arrel = document.documentElement;\ntry { const t = localStorage.getItem(\"apps-cmf-tema\"); if (t) arrel.dataset.theme = t; } catch(e){}\n$(\"#tema\").addEventListener(\"click\", () => {\n  const fosc = arrel.dataset.theme ? arrel.dataset.theme === \"dark\" : matchMedia(\"(prefers-color-scheme: dark)\").matches;\n  arrel.dataset.theme = fosc ? \"light\" : \"dark\";\n  try { localStorage.setItem(\"apps-cmf-tema\", arrel.dataset.theme); } catch(e){}\n});\n\npinta(\"\");\nif (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }\n<\/script>\n<\/body>\n<\/html>\n";
+let plantilla = PLANTILLA_INICIAL;
+let dades = null;            // {BASE, CAPCALERA, SECCIONS}
+let nomFitxer = "Apps_Max.html";
+const CLAU = "editor-apps-max-esborrany";
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function llegeixConfig(html){
+  const i = html.indexOf("// <<CONFIG-INICI>>"), f = html.indexOf("// <<CONFIG-FI>>");
+  if (i < 0 || f < 0) throw new Error("Aquest fitxer no és un Apps_Max creat amb l’editor (no hi ha les marques de configuració).");
+  const bloc = html.slice(i, f);
+  const r = new Function(bloc + "\n;return {BASE, CAPCALERA, SECCIONS};")();
+  return JSON.parse(JSON.stringify(r));
+}
+function escriuConfig(){
+  const js = s => JSON.stringify(s, null, 2).replace(/<\//g, "<\\/");
+  const bloc = "// <<CONFIG-INICI>>\n" +
+    "const CAPCALERA = " + js(dades.CAPCALERA) + ";\n" +
+    "const BASE = " + js(dades.BASE) + ";\n\n" +
+    "const SECCIONS = " + js(dades.SECCIONS) + ";\n";
+  const i = plantilla.indexOf("// <<CONFIG-INICI>>"), f = plantilla.indexOf("// <<CONFIG-FI>>");
+  return plantilla.slice(0, i) + bloc + plantilla.slice(f);
+}
+
+function desaEsborrany(){
+  try { localStorage.setItem(CLAU, JSON.stringify({dades, plantilla, nomFitxer})); } catch(e){}
+  estat("Canvis guardats en aquest navegador. Recordeu de desar el fitxer per pujar-lo a GitHub.");
+}
+function estat(t){ $("#estat").textContent = t; }
+
+function slug(t){ return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "seccio"; }
+
+/* ---------- Pintar l’editor ---------- */
+let obertes = new Set();
+function pinta(){
+  const D = dades;
+  let h = `<div class="bloc">
+    <h2>Capçalera</h2>
+    <div class="graella">
+      <div><label for="c-titol">Títol</label><input type="text" id="c-titol" data-c="titol" value="${esc(D.CAPCALERA.titol)}"></div>
+      <div><label for="c-sub">Subtítol</label><input type="text" id="c-sub" data-c="subtitol" value="${esc(D.CAPCALERA.subtitol)}"></div>
+    </div>
+    <label for="c-base">Carpeta de GitHub Pages</label>
+    <input type="text" id="c-base" data-c="BASE" value="${esc(D.BASE)}">
+    <p class="ajuda">Les apps que només indiquen el nom del fitxer s’obren des d’aquesta carpeta.</p>
+  </div>`;
+  D.SECCIONS.forEach((s, si) => {
+    const oberta = obertes.has("s"+si) ? " open" : "";
+    h += `<details class="bloc seccio" data-s="${si}"${oberta}>
+      <summary><h2>${esc(s.titol) || "<i>Secció sense títol</i>"}</h2><span class="compte">${s.apps.length} apps${s.plegada ? " · plegada" : ""}</span></summary>
+      <div class="graella">
+        <div><label>Títol de la secció</label><input type="text" data-s="${si}" data-k="titol" value="${esc(s.titol)}"></div>
+        <div><label>Identificador (per a l’enllaç #)</label><input type="text" data-s="${si}" data-k="id" value="${esc(s.id)}"></div>
+      </div>
+      <label>Introducció</label><input type="text" data-s="${si}" data-k="intro" value="${esc(s.intro)}">
+      <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" data-s="${si}" data-k="plegada" ${s.plegada ? "checked" : ""}> Mostra-la plegada al final (versions anteriors, etc.)</label>
+      <div class="accions">
+        <button type="button" class="petit" data-acc="s-amunt" data-s="${si}" ${si===0?"disabled":""}>↑ Puja</button>
+        <button type="button" class="petit" data-acc="s-avall" data-s="${si}" ${si===D.SECCIONS.length-1?"disabled":""}>↓ Baixa</button>
+        <button type="button" class="petit perill" data-acc="s-esborra" data-s="${si}">Esborra la secció</button>
+      </div>`;
+    s.apps.forEach((a, ai) => {
+      const fitxer = a.enllacos ? a.enllacos.map(x=>x[0]).join(" · ") : (a.url || "");
+      const avis = !a.url && !(a.enllacos && a.enllacos.length) ? `<span class="avis">sense enllaç</span>` : "";
+      const oberta2 = obertes.has("a"+si+"-"+ai) ? " open" : "";
+      h += `<details class="app" data-a="${si}-${ai}"${oberta2}>
+        <summary><span class="nom">${a.defecte ? '<span style="color:var(--or)" title="Favorit per defecte">★</span> ' : ""}${esc(a.nom) || "<i>App sense nom</i>"}</span>${avis}<span class="fitxer">${esc(fitxer)}</span></summary>
+        <div class="cos">
+          <label>Nom</label><input type="text" data-s="${si}" data-a="${ai}" data-k="nom" value="${esc(a.nom)}">
+          <label>Descripció</label><input type="text" data-s="${si}" data-a="${ai}" data-k="desc" value="${esc(a.desc)}">
+          <div class="graella">
+            <div><label>Fitxer o adreça</label><input type="text" data-s="${si}" data-a="${ai}" data-k="url" value="${esc(a.url)}" placeholder="nom_del_fitxer.html"></div>
+            <div><label>Llengües (separades per comes)</label><input type="text" data-s="${si}" data-a="${ai}" data-k="llengues" value="${esc((a.llengues||[]).join(", "))}" placeholder="ES, CA"></div>
+          </div>
+          <label>Una versió per llengua (opcional)</label>
+          <textarea data-s="${si}" data-a="${ai}" data-k="enllacos" placeholder="ES | fitxer_es.html&#10;CA | fitxer_ca.html">${esc((a.enllacos||[]).map(x=>x[0]+" | "+x[1]).join("\n"))}</textarea>
+          <p class="ajuda">Una línia per botó: etiqueta | fitxer. Si n’hi ha, substitueixen el camp «Fitxer o adreça».</p>
+          <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" data-s="${si}" data-a="${ai}" data-k="defecte" ${a.defecte ? "checked" : ""}> ★ Favorit per defecte</label>
+          <p class="ajuda">Sortirà a Favorits el primer cop que algú obri l’índex. Després cadascú pot treure-la o afegir-ne d’altres.</p>
+          <div class="accions">
+            <button type="button" class="petit" data-acc="a-amunt" data-s="${si}" data-a="${ai}" ${ai===0?"disabled":""}>↑ Puja</button>
+            <button type="button" class="petit" data-acc="a-avall" data-s="${si}" data-a="${ai}" ${ai===s.apps.length-1?"disabled":""}>↓ Baixa</button>
+            <select class="petit" data-acc="a-mou" data-s="${si}" data-a="${ai}" style="width:auto">
+              <option value="">Mou a…</option>
+              ${D.SECCIONS.map((x,xi)=> xi===si ? "" : `<option value="${xi}">${esc(x.titol)}</option>`).join("")}
+            </select>
+            <button type="button" class="petit" data-acc="a-prova" data-s="${si}" data-a="${ai}">Obre l’app</button>
+            <button type="button" class="petit perill" data-acc="a-esborra" data-s="${si}" data-a="${ai}">Esborra</button>
+          </div>
+        </div>
+      </details>`;
+    });
+    h += `<div class="accions"><button type="button" data-acc="a-nova" data-s="${si}">＋ Afegeix una app</button></div></details>`;
+  });
+  h += `<div class="nou"><button type="button" data-acc="s-nova">＋ Afegeix una secció</button></div>`;
+  $("#editor").innerHTML = h;
+}
+
+function recordaObertes(){
+  obertes = new Set();
+  document.querySelectorAll("details.seccio[open]").forEach(d => obertes.add("s"+d.dataset.s));
+  document.querySelectorAll("details.app[open]").forEach(d => obertes.add("a"+d.dataset.a));
+}
+
+/* ---------- Canvis als camps ---------- */
+$("#editor").addEventListener("input", e => {
+  const el = e.target, D = dades;
+  if (el.dataset.c){
+    if (el.dataset.c === "BASE") D.BASE = el.value.trim();
+    else D.CAPCALERA[el.dataset.c] = el.value;
+    return desaEsborrany();
+  }
+  if (el.dataset.s === undefined || !el.dataset.k) return;
+  const s = D.SECCIONS[+el.dataset.s];
+  if (el.dataset.a === undefined){
+    if (el.dataset.k === "plegada") { if (el.checked) s.plegada = true; else delete s.plegada; }
+    else if (el.dataset.k === "id") s.id = slug(el.value);
+    else s[el.dataset.k] = el.value;
+  } else {
+    const a = s.apps[+el.dataset.a], k = el.dataset.k;
+    if (k === "llengues"){ const v = el.value.split(",").map(x=>x.trim().toUpperCase()).filter(Boolean); if (v.length) a.llengues = v; else delete a.llengues; }
+    else if (k === "enllacos"){
+      const v = el.value.split("\n").map(l => l.split("|").map(x=>x.trim())).filter(p => p[0] && p[1]).map(p => [p[0], p[1]]);
+      if (v.length) a.enllacos = v; else delete a.enllacos;
+    }
+    else if (k === "defecte"){ if (el.checked) a.defecte = true; else delete a.defecte; }
+    else if (k === "url"){ const v = el.value.trim(); if (v) a.url = v; else delete a.url; }
+    else a[k] = el.value;
+  }
+  desaEsborrany();
+});
+// Refresca els resums quan surts d’un camp
+$("#editor").addEventListener("change", e => {
+  if (e.target.dataset.acc === "a-mou") return;
+  recordaObertes(); pinta();
+});
+
+/* ---------- Botons ---------- */
+$("#editor").addEventListener("click", e => {
+  const b = e.target.closest("button[data-acc]"); if (!b) return;
+  const D = dades, si = +b.dataset.s, ai = +b.dataset.a, acc = b.dataset.acc;
+  recordaObertes();
+  const mou = (arr, i, j) => { const [x] = arr.splice(i,1); arr.splice(j,0,x); };
+  if (acc === "s-amunt") mou(D.SECCIONS, si, si-1);
+  if (acc === "s-avall") mou(D.SECCIONS, si, si+1);
+  if (acc === "s-esborra"){
+    if (!confirm(`Esborrar la secció «${D.SECCIONS[si].titol}» i les seves ${D.SECCIONS[si].apps.length} apps?`)) return;
+    D.SECCIONS.splice(si,1);
+  }
+  if (acc === "s-nova"){
+    let id = "nova-seccio", n = 2; while (D.SECCIONS.some(s=>s.id===id)) id = "nova-seccio-" + n++;
+    D.SECCIONS.push({ id, titol: "Nova secció", intro: "", apps: [] });
+    obertes.add("s"+(D.SECCIONS.length-1));
+  }
+  if (acc === "a-amunt") mou(D.SECCIONS[si].apps, ai, ai-1);
+  if (acc === "a-avall") mou(D.SECCIONS[si].apps, ai, ai+1);
+  if (acc === "a-esborra"){
+    if (!confirm(`Esborrar «${D.SECCIONS[si].apps[ai].nom}» de l’índex? (El fitxer de l’app no s’esborra de GitHub.)`)) return;
+    D.SECCIONS[si].apps.splice(ai,1);
+  }
+  if (acc === "a-nova"){
+    D.SECCIONS[si].apps.push({ nom: "", desc: "", url: "" });
+    obertes.add("s"+si); obertes.add("a"+si+"-"+(D.SECCIONS[si].apps.length-1));
+  }
+  if (acc === "a-prova"){
+    const a = D.SECCIONS[si].apps[ai];
+    const u = a.url || (a.enllacos && a.enllacos[0] && a.enllacos[0][1]);
+    if (!u) return avisa("Aquesta app encara no té cap fitxer o adreça.");
+    window.open(/^https?:/.test(u) ? u : encodeURI(D.BASE + u), "_blank");
+    return;
+  }
+  desaEsborrany(); pinta();
+  if (acc === "a-nova"){ const els = document.querySelectorAll(`input[data-s="${si}"][data-k="nom"]`); const el = els[els.length-1]; if (el){ el.scrollIntoView({block:"center"}); el.focus(); } }
+});
+$("#editor").addEventListener("change", e => {
+  const el = e.target; if (el.dataset.acc !== "a-mou" || el.value === "") return;
+  recordaObertes();
+  const [x] = dades.SECCIONS[+el.dataset.s].apps.splice(+el.dataset.a, 1);
+  dades.SECCIONS[+el.value].apps.push(x);
+  obertes.add("s"+el.value);
+  desaEsborrany(); pinta();
+});
+
+/* ---------- Obrir, previsualitzar, desar ---------- */
+$("#obre").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const text = await f.text();
+    dades = llegeixConfig(text); nomFitxer = f.name;
+    obertes = new Set(); desaEsborrany(); pinta();
+    estat(`Obert: ${f.name}`);
+  } catch(err){ avisa(err.message); }
+  e.target.value = "";
+});
+
+function revisa(){
+  const problemes = [];
+  const ids = new Set();
+  dades.SECCIONS.forEach(s => {
+    if (ids.has(s.id)) problemes.push(`Hi ha dues seccions amb l’identificador «${s.id}».`);
+    ids.add(s.id);
+    s.apps.forEach(a => { if (!a.nom) problemes.push(`Hi ha una app sense nom a «${s.titol}».`); });
+  });
+  return problemes;
+}
+
+$("#veure").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([escriuConfig()], {type:"text/html"}));
+  const w = window.open(url, "_blank");
+  if (!w) avisa("El navegador ha bloquejat la finestra nova. Permeteu les finestres emergents per a aquesta pàgina.");
+});
+
+$("#desa").addEventListener("click", () => {
+  const p = revisa();
+  if (p.length && !confirm("Abans de desar, reviseu això:\n\n" + p.join("\n") + "\n\nVoleu desar igualment?")) return;
+  const html = escriuConfig();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html], {type:"text/html"}));
+  a.download = "Apps_Max.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  avisa("S’ha desat Apps_Max.html a Baixades (a l’iPad o l’iPhone, a l’app Fitxers). Pugeu-lo a GitHub substituint l’anterior.", html);
+});
+
+function avisa(text, codi){
+  $("#dlg-text").textContent = text;
+  const t = $("#dlg-codi");
+  if (codi){ t.style.display = "block"; t.value = codi; $("#dlg-text").textContent = text + " Si no s’ha baixat, copieu el codi d’aquí sota."; }
+  else t.style.display = "none";
+  $("#dlg").showModal();
+}
+$("#dlg-ok").addEventListener("click", () => $("#dlg").close());
+
+/* ---------- Tema ---------- */
+const arrel = document.documentElement;
+try { const t = localStorage.getItem("apps-cmf-tema"); if (t) arrel.dataset.theme = t; } catch(e){}
+$("#tema").addEventListener("click", () => {
+  const fosc = arrel.dataset.theme ? arrel.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  arrel.dataset.theme = fosc ? "light" : "dark";
+  try { localStorage.setItem("apps-cmf-tema", arrel.dataset.theme); } catch(e){}
+});
+
+/* ---------- Inici ---------- */
+(function(){
+  try {
+    const g = JSON.parse(localStorage.getItem(CLAU) || "null");
+    if (g && g.dades){ dades = g.dades; nomFitxer = g.nomFitxer; pinta(); estat("S’han recuperat els canvis que teníeu a mig fer."); return; }
+  } catch(e){}
+  dades = llegeixConfig(plantilla); pinta();
+  estat("Llest per editar. Podeu obrir una altra còpia d’Apps_Max.html amb «Obre fitxer».");
+})();
+</script>
+</body>
+</html>
